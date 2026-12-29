@@ -26,7 +26,7 @@ import {
   wheelAngleToSteer,
   wheelLockDeg,
 } from "@/lib/input/touch-wheel";
-import { DEFAULT_TOUCH_SETTINGS, type TouchLayout } from "@/lib/settings/player-settings";
+import { DEFAULT_TOUCH_SETTINGS, type TouchLayout, type TouchLayoutPedals } from "@/lib/settings/player-settings";
 import { TOUCH_DRIVE_ATTR } from "@/lib/settings/hud-layouts";
 import {
   TOUCH_CHROME,
@@ -1216,8 +1216,10 @@ export interface TouchCarState {
 }
 
 export interface TouchControlsProps {
-  /** Sliders for analogue steering/pedals, or four hold buttons (left, right, brake, throttle) */
+  /** Sliders for analogue steering, or hold buttons (left, right) */
   layout?: TouchLayout;
+  /** Sliders or buttons for brake/throttle */
+  layoutPedals?: TouchLayoutPedals;
   /** Steer from device tilt instead of the on-screen slider or steering buttons */
   tiltSteer: boolean;
   /** Tilt angle that gives full steering lock, in degrees */
