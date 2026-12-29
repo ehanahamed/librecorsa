@@ -895,6 +895,7 @@ export function defaultGraphicsSettings(): GraphicsSettings {
 export const DEFAULT_TOUCH_SETTINGS: TouchSettings = {
   mode: "auto",
   layout: "sliders",
+  layoutPedals: "sliders",
   tiltSteer: false,
   tiltRangeDeg: 30,
   tiltLinearity: TILT_LINEARITY_DEFAULT,
@@ -1458,7 +1459,7 @@ function parseTouch(v: unknown): TouchSettings {
   return {
     mode: oneOf(v.mode, ["auto", "on", "off"] as const, d.mode),
     layout: oneOf(v.layout, TOUCH_LAYOUTS, d.layout),
-    layoutPedals: oneOf(v.layoutPedals, TOUCH_LAYOUTS_PEDALS, d.layoutPedals),
+    layoutPedals: oneOf(v.layoutPedals, TOUCH_LAYOUTS_PEDALS, v.layout === "buttons" ? "buttons" : d.layoutPedals),
     tiltSteer: bool(v.tiltSteer, d.tiltSteer),
     tiltRangeDeg: num(v.tiltRangeDeg, 10, 60, d.tiltRangeDeg),
     tiltLinearity: num(v.tiltLinearity, TILT_LINEARITY_MIN, TILT_LINEARITY_MAX, d.tiltLinearity),
